@@ -1,0 +1,118 @@
+/* =========================================================
+   Monolith Design System — core tokens
+   Authoritative source for color, type, space, radius,
+   elevation, and motion. Import or inline in every artifact.
+   ========================================================= */
+
+:root {
+  /* ---------- Surfaces & ink ---------- */
+  --surface-void:  #0A0A0B;   /* canvas */
+  --surface-ink:   #121214;   /* cards, rails */
+  --surface-slate: #1B1B1F;   /* promos, hover surface */
+
+  --border-subtle:  #26262B;  /* hairline */
+  --border-default: #3A3A42;  /* stronger dividers, icon buttons */
+
+  --text-mute:   #6B6B74;     /* tertiary */
+  --text-dim:    #9A9AA3;     /* secondary */
+  --text-soft:   #D9D9DE;     /* paper-dim body */
+  --text-paper:  #F2F2F4;     /* paper-on-ink body */
+  --text-fg:     #FFFFFF;     /* primary */
+
+  /* ---------- Accents & state ---------- */
+  --accent-primary: #E8F04A;  /* electric citron — single action color */
+  --accent-warm:    #FF5B3A;  /* vermilion — destructive only */
+  --accent-soft:    rgba(232, 240, 74, 0.18); /* focus glow */
+
+  --state-ok:   #3DDC8C;
+  --state-warn: #F5A524;
+  --state-bad:  #FF3B5C;
+
+  /* ---------- Type ---------- */
+  --font-sans: "Inter Tight", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-mono: "JetBrains Mono", "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+
+  --fs-display:  96px;
+  --fs-h1:       56px;
+  --fs-h2:       40px;
+  --fs-title:    24px;
+  --fs-body:     17px;
+  --fs-caption:  13px;
+  --fs-micro:    11px;
+
+  --tracking-display: -3.2px;
+  --tracking-h1:      -1.6px;
+  --tracking-h2:      -1.0px;
+  --tracking-title:   -0.4px;
+  --tracking-body:    -0.1px;
+  --tracking-mono:    1.2px;   /* uppercase mono labels */
+
+  --fw-regular: 400;
+  --fw-medium:  500;
+  --fw-semi:    600;
+  --fw-bold:    700;
+
+  /* ---------- Spacing (4-base rhythm) ---------- */
+  --sp-xs:  4px;
+  --sp-sm:  8px;
+  --sp-md:  12px;
+  --sp-lg:  16px;
+  --sp-xl:  24px;
+  --sp-2xl: 32px;
+  --sp-3xl: 48px;
+  --sp-4xl: 64px;
+
+  /* ---------- Radii ---------- */
+  --r-sharp: 0;
+  --r-hair:  2px;    /* cards, inputs, surfaces */
+  --r-nub:   6px;
+  --r-card:  12px;
+  --r-pill:  9999px; /* all buttons, nav active state */
+
+  /* ---------- Elevation ---------- */
+  --elev-flat:  none;
+  --elev-rise:  0 2px 0 rgba(255,255,255,.04) inset, 0 8px 24px rgba(0,0,0,.4);
+  --elev-float: 0 2px 0 rgba(255,255,255,.04) inset, 0 20px 60px rgba(0,0,0,.6);
+  --elev-glow:  0 0 0 1px var(--accent-primary), 0 0 40px rgba(232,240,74,.25);
+
+  /* ---------- Motion ---------- */
+  --ease:      cubic-bezier(.2, .6, .2, 1);
+  --dur-fast:  120ms;
+  --dur-base:  160ms;
+  --dur-slow:  240ms;
+
+  /* ---------- Layout ---------- */
+  --col-nav:  275px;
+  --col-feed: 600px;
+  --col-rail: 350px;
+}
+
+/* =========================================================
+   Base
+   ========================================================= */
+*, *::before, *::after { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  background: var(--surface-void);
+  color: var(--text-fg);
+  font-family: var(--font-sans);
+  font-size: var(--fs-body);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* =========================================================
+   Type utilities
+   ========================================================= */
+.m-display { font-size: var(--fs-display); font-weight: var(--fw-bold); letter-spacing: var(--tracking-display); line-height: .95; }
+.m-h1      { font-size: var(--fs-h1);      font-weight: var(--fw-bold); letter-spacing: var(--tracking-h1);      line-height: 1.05; }
+.m-h2      { font-size: var(--fs-h2);      font-weight: var(--fw-semi); letter-spacing: var(--tracking-h2);      line-height: 1.1; }
+.m-title   { font-size: var(--fs-title);   font-weight: var(--fw-semi); letter-spacing: var(--tracking-title); }
+.m-body    { font-size: var(--fs-body);    font-weight: var(--fw-regular); letter-spacing: var(--tracking-body); }
+.m-caption { font-size: var(--fs-caption); font-weight: var(--fw-medium); color: var(--text-dim); }
+.m-micro   { font-family: var(--font-mono); font-size: var(--fs-micro); font-weight: var(--fw-bold); letter-spacing: var(--tracking-mono); text-transform: uppercase; color: var(--text-mute); }
+.m-mono    { font-family: var(--font-mono); }
+
+a.m-link { color: var(--accent-primary); text-decoration: none; }
+a.m-link:hover { filter: brightness(1.1); text-decoration: underline; }
